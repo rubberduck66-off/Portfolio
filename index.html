@@ -236,7 +236,7 @@
             letter-spacing: .06em;
             position: relative;
             overflow: hidden;
-            transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+            transition: transform .2s, box-shadow .2s, background .2s, color .2s, border-color .2s;
             clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
         }
 
@@ -244,6 +244,13 @@
             background: var(--accent);
             box-shadow: 0 0 18px rgba(0, 245, 212, .2);
             color: #050b12;
+        }
+
+        .btn.secondary {
+            background: rgba(13, 16, 32, .85);
+            border: 1px solid rgba(0, 245, 212, .45);
+            color: var(--accent);
+            box-shadow: inset 0 0 18px rgba(0, 245, 212, .05);
         }
 
         .meta {
@@ -654,14 +661,15 @@
             background: rgba(255, 255, 255, .018);
         }
 
+        /* Featured Project & NEXUS GPU Artwork */
         .project-intro {
             border: 1px dashed var(--pink);
             padding: 34px;
             background: linear-gradient(110deg, rgba(255, 46, 136, .07), rgba(0, 245, 212, .035), #0a0b19);
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            gap: 30px;
+            align-items: center;
+            gap: 34px;
             position: relative;
             overflow: hidden;
             transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
@@ -694,7 +702,7 @@
         .project-intro p {
             color: var(--muted);
             font-size: 13px;
-            max-width: 620px;
+            max-width: 600px;
             margin: 0;
         }
 
@@ -706,11 +714,21 @@
             margin-top: 24px;
         }
 
-        .project-mark {
-            font: 48px 'DM Mono', monospace;
-            color: var(--accent);
-            text-shadow: 0 0 22px #00f5d455;
-            flex-shrink: 0;
+        .project-visual {
+            flex: none;
+            width: clamp(260px, 29vw, 330px);
+            border-radius: 14px;
+            border: 1px solid rgba(139, 146, 255, .24);
+            background: radial-gradient(circle at 50% 48%, #21253a 0%, #151828 65%, #111321 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 18px 42px rgba(0, 0, 0, .42);
+            overflow: hidden;
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+        }
+
+        .project-visual svg {
+            display: block;
+            width: 100%;
+            height: auto;
         }
 
         /* Education & Credentials */
@@ -1123,6 +1141,13 @@
                 box-shadow: 0 0 28px rgba(0, 245, 212, .42), 0 0 60px rgba(0, 245, 212, .14);
             }
 
+            .btn.secondary:hover {
+                transform: translateY(-3px);
+                background: rgba(0, 245, 212, .10);
+                border-color: var(--accent);
+                box-shadow: 0 0 24px rgba(0, 245, 212, .25);
+            }
+
             .trace-card:hover {
                 transform: perspective(1100px) rotateY(0) translateY(-5px);
                 border-color: rgba(0, 245, 212, .55);
@@ -1142,6 +1167,11 @@
 
             .project-intro:hover:before {
                 transform: translateX(120%);
+            }
+
+            .project-intro:hover .project-visual {
+                border-color: rgba(139, 146, 255, .5);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 48px rgba(0, 0, 0, .55), 0 0 26px rgba(124, 134, 255, .16);
             }
 
             a.cert:hover {
@@ -1245,11 +1275,13 @@
             }
 
             .project-intro {
+                flex-direction: column;
+                align-items: stretch;
                 padding: 28px;
             }
 
-            .project-mark {
-                font-size: 36px;
+            .project-visual {
+                width: min(380px, 100%);
             }
         }
 
@@ -1307,10 +1339,6 @@
 
             .skills-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .project-mark {
-                display: none;
             }
 
             .timeline {
@@ -1410,6 +1438,10 @@
 
             .project-intro {
                 padding: 22px;
+            }
+
+            .project-visual {
+                width: 100%;
             }
 
             .timeline-content {
@@ -1801,11 +1833,95 @@
                             <span class="tag">Local Storage</span>
                         </div>
                         <div class="hero-actions project-actions">
-                            <a class="btn primary" href="https://github.com/rubberduck66-off/NEXUS-PC-Hardware-Store"
+                            <a class="btn primary" href="https://rubberduck66-off.github.io/NEXUS-PC-Hardware-Store/"
+                                target="_blank" rel="noreferrer">Live demo ↗</a>
+                            <a class="btn secondary" href="https://github.com/rubberduck66-off/NEXUS-PC-Hardware-Store"
                                 target="_blank" rel="noreferrer">View source on GitHub ↗</a>
                         </div>
                     </div>
-                    <div class="project-mark" aria-hidden="true">&lt;/&gt;</div>
+                    <a class="project-visual" href="https://rubberduck66-off.github.io/NEXUS-PC-Hardware-Store/"
+                        target="_blank" rel="noreferrer"
+                        aria-label="Open NEXUS PC Hardware Store live demo (GeForce RTX 5080 showcase)">
+                        <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg" role="img"
+                            aria-labelledby="nexus-gpu-title">
+                            <title id="nexus-gpu-title">NEXUS RTX — GeForce RTX 5080 GPU Series</title>
+                            <defs>
+                                <radialGradient id="nexusBgGlow" cx="50%" cy="48%" r="55%">
+                                    <stop offset="0%" stop-color="#262b47" />
+                                    <stop offset="65%" stop-color="#171a2d" />
+                                    <stop offset="100%" stop-color="#111322" />
+                                </radialGradient>
+                                <linearGradient id="gpuBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#141729" />
+                                    <stop offset="100%" stop-color="#0b0d18" />
+                                </linearGradient>
+                                <linearGradient id="gpuTopBar" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#9ca6ff" />
+                                    <stop offset="50%" stop-color="#7c87ff" />
+                                    <stop offset="100%" stop-color="#5a65e8" />
+                                </linearGradient>
+                                <radialGradient id="fanWell" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#353c75" stop-opacity=".85" />
+                                    <stop offset="55%" stop-color="#181c36" stop-opacity=".95" />
+                                    <stop offset="100%" stop-color="#0d1020" />
+                                </radialGradient>
+                                <radialGradient id="fanHub" cx="42%" cy="38%" r="60%">
+                                    <stop offset="0%" stop-color="#a5afff" />
+                                    <stop offset="100%" stop-color="#6c78f5" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="420" height="270" fill="url(#nexusBgGlow)" />
+                            <circle cx="210" cy="135" r="126" fill="none" stroke="rgba(165, 175, 255, .13)"
+                                stroke-width="1" stroke-dasharray="2.5 3.5" />
+                            <circle cx="210" cy="135" r="88" fill="none" stroke="rgba(165, 175, 255, .15)"
+                                stroke-width="1" stroke-dasharray="2.5 3.5" />
+
+                            <g font-family="'DM Mono', monospace" font-size="8.5" letter-spacing="1.6" fill="#9ea6c7">
+                                <text x="22" y="28">NXS / 01</text>
+                                <text x="22" y="40">GPU SERIES</text>
+                                <text x="22" y="250">GEFORCE RTX 5080</text>
+                                <text x="398" y="250" text-anchor="end">01 / 08</text>
+                            </g>
+
+                            <!-- Backplate offset edge -->
+                            <rect x="106" y="88" width="214" height="84" rx="10" fill="none"
+                                stroke="rgba(156, 166, 255, .2)" stroke-width="1" stroke-dasharray="2 2.5" />
+
+                            <!-- PCIe I/O bracket -->
+                            <rect x="103" y="92" width="4.5" height="94" rx="2" fill="#c7d0f5" />
+
+                            <!-- Main GPU Shroud -->
+                            <rect x="110" y="93" width="218" height="84" rx="10" fill="url(#gpuBodyGrad)"
+                                stroke="rgba(156, 166, 255, .36)" stroke-width="1.2" />
+
+                            <!-- Top RGB Accent Strip -->
+                            <rect x="120" y="94.5" width="198" height="3.2" rx="1.6" fill="url(#gpuTopBar)" />
+
+                            <!-- Shroud Branding -->
+                            <text x="124" y="109" font-family="'DM Mono', monospace" font-size="8.5" font-weight="500"
+                                letter-spacing="1.1">
+                                <tspan fill="#eef1ff">NEXUS </tspan>
+                                <tspan fill="#8a96ff">RTX</tspan>
+                            </text>
+
+                            <!-- Triple Cooling Fans -->
+                            <g transform="translate(154 140)">
+                                <circle r="27" fill="url(#fanWell)" stroke="rgba(138, 150, 255, .34)"
+                                    stroke-width="1.1" />
+                                <circle r="9.5" fill="url(#fanHub)" />
+                            </g>
+                            <g transform="translate(219 140)">
+                                <circle r="27" fill="url(#fanWell)" stroke="rgba(138, 150, 255, .34)"
+                                    stroke-width="1.1" />
+                                <circle r="9.5" fill="url(#fanHub)" />
+                            </g>
+                            <g transform="translate(284 140)">
+                                <circle r="27" fill="url(#fanWell)" stroke="rgba(138, 150, 255, .34)"
+                                    stroke-width="1.1" />
+                                <circle r="9.5" fill="url(#fanHub)" />
+                            </g>
+                        </svg>
+                    </a>
                 </article>
             </div>
         </section>
